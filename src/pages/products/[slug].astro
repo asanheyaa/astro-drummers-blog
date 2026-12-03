@@ -34,20 +34,21 @@ const splitCurrentPrice = product.data.prices.currentPrice.split(".");
 ---
 
 <Layout
-title={product.data.title}
-metaDescription={product.data.shortDescription}
-ogLocale={t("products", "translations.meta.og.locale")}
-ogUrl={getProductLink( product.data.productId, lang)}
-ogImageUrl={product.data.image}
-ogImageSecureUrl={t("products", "translations.meta.og.imageSecureUrl")}
-ogImageAlt={t("products", "translations.meta.og.imageAlt")}
-twitterImageUrl={product.data.image}
-twitterLabel1={t("products", "translations.meta.twitter.label1")}
-twitterData1={t("products", "translations.meta.twitter.data1")}
+  title={product.data.title}
+  metaDescription={product.data.shortDescription}
+  ogLocale={t("products", "translations.meta.og.locale")}
+  ogUrl={getProductLink(product.data.productId, lang)}
+  ogImageUrl={product.data.image}
+  ogImageSecureUrl={t("products", "translations.meta.og.imageSecureUrl")}
+  ogImageAlt={t("products", "translations.meta.og.imageAlt")}
+  twitterImageUrl={product.data.image}
+  twitterLabel1={t("products", "translations.meta.twitter.label1")}
+  twitterData1={t("products", "translations.meta.twitter.data1")}
 >
   <HeroSection title={product.data.title} noFilter />
   <section class="single-product">
     <div class="single-product__container">
+      <ShareButtons />
       <div class="single-product__body">
         <div class="single-product__image ibg">
           <Image
@@ -59,18 +60,14 @@ twitterData1={t("products", "translations.meta.twitter.data1")}
           />
         </div>
         <div class="single-product__info">
-          <h2 class="single-product__title">
-            <span class="single-product__category">
-              {product.data.category}:{" "}
-            </span>
-            “{product.data.title}”
+          <h2 class="single-product__category">
+            {product.data.category}
           </h2>
           <div
             class="single-product__description"
             set:html={product.data.description}
           />
           <footer class="footer-single-product">
-            <ShareButtons />
             <div class="footer-single-product__prices">
               <div class="footer-single-product__previous-price">
                 <span>

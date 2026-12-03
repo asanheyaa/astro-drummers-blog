@@ -58,7 +58,7 @@
 	}
 	&__wrapper {
 		background: #1d1e20;
-		padding: 30px 15px;
+		padding: 30px 15px 30px 30px;
 		width: 100%;
 		display: flex;
 		flex-direction: column;
@@ -81,7 +81,7 @@
 	justify-content: space-between;
 	@include adaptiveValue(margin-bottom, 40, 30);
 	&__title {
-		@include adaptiveValue(font-size, 30, 20);
+		@include adaptiveValue(font-size, 34, 20);
 		font-weight: 600;
 	}
 
@@ -90,6 +90,12 @@
 		width: 40px;
 		height: 40px;
 		color: #fff;
+		transition: all 0.3s ease 0s;
+		@media (any-hover: hover){
+			&:hover{
+				color: rgb(123, 123, 123);
+			}
+		}
 	}
 }
 .product-remove {
@@ -163,8 +169,14 @@
 		justify-content: center;
 		width: 20px;
 		height: 20px;
+		transition: all 0.3s ease 0s;
 		&:not(:last-child) {
 			margin-bottom: 20px;
+		}
+		@media (any-hover: hover){
+			&:hover{
+				color: rgb(123, 123, 123);
+			}
 		}
 	}
 }
@@ -193,6 +205,7 @@
 
 	&__button {
 		padding-inline: 100px;
+		
 		@media (max-width: 480px) {
 			padding-inline: 15px;
 			display: block;

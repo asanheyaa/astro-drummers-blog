@@ -77,8 +77,8 @@ body {
 	font-weight: 700;
 	text-transform: uppercase;
 	transition:
-		background 0.3s ease 0s,
-		box-shadow 0.3s ease 0s;
+		background .55s cubic-bezier(0.22, 0.61, 0.36, 1) 0s,
+		box-shadow .55s cubic-bezier(0.22, 0.61, 0.36, 1) 0s;
 	text-align: center;
 	&:hover {
 		background: #3498db;
@@ -688,7 +688,7 @@ body {
 			&:not(.header-alt, .--on-scroll) {
 				background: transparent;
 				.header__logo {
-					padding-block: 1.5625rem;
+					padding-block: 20px;
 				}
 				.header-actions {
 					border-color: transparent;
@@ -966,7 +966,7 @@ body {
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		gap: 0.1875rem;
+		gap: 7px;
 		color: rgb(255, 255, 255);
 		transition: color 0.3s linear;
 		&:hover {
@@ -1885,6 +1885,11 @@ body {
 		&:hover {
 			opacity: 1;
 		}
+		@media (any-hover: hover) {
+			&:hover {
+				color: rgb(123, 123, 123);
+			}
+		}
 	}
 
 	&__button-less {
@@ -2111,7 +2116,7 @@ body {
 		border-radius: 1.5625rem;
 		box-shadow: rgba(0, 0, 0, 0.12) 0 0.9375rem 2.625rem -0.3125rem;
 		padding-right: 2.8125rem;
-		transition: all 0.3s ease 0s;
+		transition: all .55s cubic-bezier(0.22, 0.61, 0.36, 1);
 		&:hover {
 			background: #2c73a1;
 		}
@@ -2192,7 +2197,7 @@ body {
 		top: 0;
 		left: -100%;
 		padding: 7.5rem 0.9375rem 1.875rem;
-		transition: all 0.3s ease 0s;
+		transition: all .55s cubic-bezier(0.22, 0.61, 0.36, 1);
 		@media (min-width: 47.9988rem) {
 			display: contents;
 			height: 100%;
@@ -2237,7 +2242,8 @@ body {
 		font-size: 0.875rem;
 		font-weight: 600;
 		line-height: 157.142857%;
-		transition: all 0.3s ease 0s;
+		transition: all .55s cubic-bezier(0.22, 0.61, 0.36, 1);
+
 		width: 100%;
 		white-space: nowrap;
 		overflow: hidden;
@@ -2274,7 +2280,7 @@ body {
 	&__form {
 		display: flex;
 		border-radius: 1.5625rem;
-		background: #3498db;
+		// background: #3498db;
 		height: 100%;
 		overflow: hidden;
 		height: 2.8125rem;
@@ -2304,7 +2310,7 @@ body {
 		gap: 0.625rem;
 		padding: 0.8438rem 0.9375rem 0.8438rem 1.0625rem;
 		color: #ffffff;
-		transition: all 0.3s ease 0s;
+		transition: all .55s cubic-bezier(0.22, 0.61, 0.36, 1);
 		height: 100%;
 		background: #3498db;
 		padding-left: 3.125rem;
@@ -2352,12 +2358,15 @@ body {
 
 //==========================================================================================================================================================
 .card {
+	--ease-apple: cubic-bezier(0.22, 0.61, 0.36, 1);
+	--duration-hover: 550ms;
+
 	border-radius: 1.5625rem;
 	box-shadow: rgba(0, 0, 0, 0.12) 0 0.9375rem 2.625rem -0.3125rem;
 	transform: translate(0rem, 0rem);
 	transition:
-		box-shadow 400ms ease,
-		transform 400ms ease;
+		box-shadow var(--duration-hover) var(--ease-apple),
+		transform var(--duration-hover) var(--ease-apple);
 	background-color: #ffffff;
 	overflow: hidden;
 	display: flex;
@@ -2370,8 +2379,13 @@ body {
 		}
 	}
 	&.product-card {
-		--ease-apple: cubic-bezier(0.22, 0.61, 0.36, 1);
-
+	
+		@media (any-hover: hover) {
+			&:hover {
+				box-shadow: rgba(0, 0, 0, 0.24) 0 1.6875rem 2.625rem -0.3125rem;
+				transform: translate(0rem, -0.3125rem);
+			}
+		}
 		.card__description {
 			margin-bottom: 0.875rem;
 			line-height: 1.5;
@@ -2409,8 +2423,8 @@ body {
 
 		&.--entering {
 			transition:
-				opacity 0.3s var(--ease-apple),
-				transform 0.3s var(--ease-apple);
+				opacity 0.55s var(--ease-apple),
+				transform 0.55s var(--ease-apple);
 		}
 	}
 
@@ -2429,18 +2443,25 @@ body {
 		display: block;
 		width: 100%;
 		aspect-ratio: 77/45;
-		background: #1f201c;
-		img {
-			opacity: 0.3;
+		position: relative;
+		&::after {
+			content: "";
+			position: absolute;
+			width: 100%;
+			height: 100%;
+			top: 0;
+			left: 0;
+			background: rgb(32, 33, 28, 0.75);
+			z-index: 2;
 			transition:
-				opacity 1s ease,
-				filter 1s ease;
+				opacity .55s ease,
+				visibility .55s ease;
 		}
+
 		&:hover {
-			transition: all 0.3s ease 1s;
-			background: transparent;
-			img {
-				opacity: 1;
+			&::after {
+				opacity: 0;
+				visibility: hidden;
 			}
 		}
 	}
@@ -2448,7 +2469,8 @@ body {
 		position: absolute;
 
 		bottom: -0.9375rem;
-		right: 0.5rem;
+		right: 20px;
+		z-index: 5;
 	}
 	&__body {
 		padding: 1.25rem;
@@ -2520,7 +2542,7 @@ body {
 		padding: 0.5313rem 1.25rem;
 		text-align: center;
 		border-radius: 1.5625rem;
-		transition: all 0.3s ease 0s;
+		transition: all .55s cubic-bezier(0.22, 0.61, 0.36, 1);
 		&:hover {
 			background: #2c73a1;
 			color: #fff;
@@ -2540,7 +2562,7 @@ body {
 		@media (min-width: 47.9988rem) {
 			padding: 0.5313rem 4.0625rem 0.7188rem 1.25rem;
 		}
-		transition: all 0.3s ease 0s;
+		transition: all .55s cubic-bezier(0.22, 0.61, 0.36, 1);
 		&:hover {
 			background: #2c73a1;
 			color: #fff;
@@ -2752,7 +2774,7 @@ body {
 	border-radius: 1.5625rem;
 	box-shadow: rgba(0, 0, 0, 0.12) 0 0.9375rem 2.625rem -0.3125rem;
 	padding-right: 2.8125rem;
-	transition: all 0.3s ease 0s;
+	transition: all .55s cubic-bezier(0.22, 0.61, 0.36, 1);
 	&:hover {
 		background: #2c73a1;
 	}

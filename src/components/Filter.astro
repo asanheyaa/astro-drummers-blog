@@ -27,10 +27,10 @@ const CategoryTag = isProductPage ? "button" : "a";
 >
   <button class="filter__button" data-dropdown-trigger>
     <span class="filter__icon"> <i class="fa fa-tags"></i> </span>
-    <span class="filter__value"> {categoryName || filterTitle}</span>
+    <span class="filter__value" data-dropdown-value> {categoryName || filterTitle}</span>
   </button>
   <div class="filter__body" data-dropdown-body>
-    <div class="filter__wrapper">
+    <div class="filter__wrapper" data-dropdown-wrapper>
       <button
         type="button"
         class="filter__close-button"

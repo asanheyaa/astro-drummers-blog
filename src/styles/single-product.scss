@@ -2,20 +2,27 @@
 @use "mixins" as *;
 
 .single-product {
-	@include adaptiveValue(padding-block, 90, 70);
 	background: #ffffff;
 	&__container {
+		@include adaptiveValue(padding-block, 90, 70);
 		max-width: 1000px;
+		position: relative;
+		z-index: 15;
+		.share-dropdown{
+			position:absolute;
+			top:-20px;
+			right:15px;
+		}
 	}
 
 	&__body {
 		display: flex;
 		align-items: flex-start;
 		gap: 21px;
-		@media (min-width:991.98px) {
+		@media (min-width: 991.98px) {
 			@include adaptiveValue(gap, 100, 50);
 		}
-		@media (max-width:767.98px) {
+		@media (max-width: 767.98px) {
 			flex-direction: column;
 		}
 	}
@@ -25,7 +32,7 @@
 		aspect-ratio: 3/4;
 		border-radius: 20px;
 		overflow: hidden;
-		@media (max-width:767.98px) {
+		@media (max-width: 767.98px) {
 			width: 100%;
 			max-width: 522px;
 			margin-inline: auto;
@@ -35,19 +42,16 @@
 	&__info {
 	}
 
-	&__title {
-	@include adaptiveValue(font-size, 42, 30);
-		line-height: 1;
-		font-weight: 600;
-		color: rgba(0, 0, 0, 0.87);
-		text-transform: uppercase;
-		margin-bottom: 15px;
-		text-wrap: balance;
-	}
+
 
 	&__category {
 		font-size: 16px;
 		text-transform: uppercase;
+		color: #3498db;
+		font-weight: 600;
+		line-height: 1;
+		text-wrap: balance;
+		margin-bottom: 15px;
 	}
 
 	&__description {
@@ -76,11 +80,12 @@
 	display: flex;
 	gap: 20px;
 	flex-wrap: wrap;
-	@media (max-width:767.98px) {
-		.share-dropdown__body{
+	align-items: center;
+	@media (max-width: 767.98px) {
+		.share-dropdown__body {
 			transform: translate(45px, 0);
 		}
-		.share-dropdown__link{
+		.share-dropdown__link {
 			transform: translate(-150%, 0) scale(0);
 		}
 
@@ -116,7 +121,6 @@
 		display: flex;
 		align-items: center;
 		gap: 12px;
-		line-height: 117.647059%; /* 40/34 */
 		font-size: 13px;
 		font-weight: 600;
 		flex: 1 1 auto;
@@ -156,7 +160,7 @@
 		display: flex;
 		justify-content: space-between;
 		gap: 20px;
-		@media (max-width:520px) {
+		@media (max-width: 520px) {
 			flex-wrap: wrap;
 			justify-content: flex-end;
 		}
@@ -166,19 +170,19 @@
 		flex: 0 0 45px;
 		aspect-ratio: 1/1;
 		background: #fff;
-		display:flex;
+		display: flex;
 		align-items: center;
 		justify-content: center;
 		color: #1f201c;
 		box-shadow: 2px 2px 7px 0 rgba(0, 0, 0, 0.1);
 		border-radius: 50%;
-		@media (max-width:520px) {
+		@media (max-width: 520px) {
 			display: none;
 		}
 	}
 
 	&__nav-button-prev {
-		@media (max-width:520px) {
+		@media (max-width: 520px) {
 			order: 2;
 		}
 	}
@@ -197,14 +201,14 @@
 		line-height: 164.285714%; /* 23/14 */
 		font-weight: 600;
 		padding: 10px 20px;
-		@media (max-width:520px) {
+		@media (max-width: 520px) {
 			order: 1;
 			flex: 0 0 100%;
 		}
 	}
 
 	&__nav-button-next {
-		@media (max-width:520px) {
+		@media (max-width: 520px) {
 			order: 3;
 		}
 	}
