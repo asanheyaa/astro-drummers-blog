@@ -45,9 +45,8 @@ const {
       class:list={["hero__title", { "hero__title-alt": isAlt }]}
       data-animation-parallax-element
       id="hero-title"
-    >
-      {title}
-    </h1>
+      set:html={title}
+    />
     {
       !noFilter && (
         <div  class:list={['hero-actions', {'hero-actions-product': isProductPage}]}>

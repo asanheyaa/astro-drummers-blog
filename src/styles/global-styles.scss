@@ -77,8 +77,8 @@ body {
 	font-weight: 700;
 	text-transform: uppercase;
 	transition:
-		background .55s cubic-bezier(0.22, 0.61, 0.36, 1) 0s,
-		box-shadow .55s cubic-bezier(0.22, 0.61, 0.36, 1) 0s;
+		background 0.55s cubic-bezier(0.22, 0.61, 0.36, 1) 0s,
+		box-shadow 0.55s cubic-bezier(0.22, 0.61, 0.36, 1) 0s;
 	text-align: center;
 	&:hover {
 		background: #3498db;
@@ -2116,7 +2116,7 @@ body {
 		border-radius: 1.5625rem;
 		box-shadow: rgba(0, 0, 0, 0.12) 0 0.9375rem 2.625rem -0.3125rem;
 		padding-right: 2.8125rem;
-		transition: all .55s cubic-bezier(0.22, 0.61, 0.36, 1);
+		transition: all 0.55s cubic-bezier(0.22, 0.61, 0.36, 1);
 		&:hover {
 			background: #2c73a1;
 		}
@@ -2197,7 +2197,7 @@ body {
 		top: 0;
 		left: -100%;
 		padding: 7.5rem 0.9375rem 1.875rem;
-		transition: all .55s cubic-bezier(0.22, 0.61, 0.36, 1);
+		transition: all 0.55s cubic-bezier(0.22, 0.61, 0.36, 1);
 		@media (min-width: 47.9988rem) {
 			display: contents;
 			height: 100%;
@@ -2242,7 +2242,7 @@ body {
 		font-size: 0.875rem;
 		font-weight: 600;
 		line-height: 157.142857%;
-		transition: all .55s cubic-bezier(0.22, 0.61, 0.36, 1);
+		transition: all 0.55s cubic-bezier(0.22, 0.61, 0.36, 1);
 
 		width: 100%;
 		white-space: nowrap;
@@ -2310,7 +2310,7 @@ body {
 		gap: 0.625rem;
 		padding: 0.8438rem 0.9375rem 0.8438rem 1.0625rem;
 		color: #ffffff;
-		transition: all .55s cubic-bezier(0.22, 0.61, 0.36, 1);
+		transition: all 0.55s cubic-bezier(0.22, 0.61, 0.36, 1);
 		height: 100%;
 		background: #3498db;
 		padding-left: 3.125rem;
@@ -2359,7 +2359,7 @@ body {
 //==========================================================================================================================================================
 .card {
 	--ease-apple: cubic-bezier(0.22, 0.61, 0.36, 1);
-	--duration-hover: 550ms;
+	--duration-hover: 400ms;
 
 	border-radius: 1.5625rem;
 	box-shadow: rgba(0, 0, 0, 0.12) 0 0.9375rem 2.625rem -0.3125rem;
@@ -2379,7 +2379,6 @@ body {
 		}
 	}
 	&.product-card {
-	
 		@media (any-hover: hover) {
 			&:hover {
 				box-shadow: rgba(0, 0, 0, 0.24) 0 1.6875rem 2.625rem -0.3125rem;
@@ -2396,9 +2395,8 @@ body {
 		transform: translateY(0);
 		transition:
 			opacity 0.22s var(--ease-apple),
-			transform 0.22s var(--ease-apple),
-			box-shadow 400ms ease,
-			transform 400ms ease;
+			transform var(--duration-hover) var(--ease-apple),
+			box-shadow var(--duration-hover) ease;
 		will-change: opacity, transform;
 
 		&.--show {
@@ -2429,8 +2427,8 @@ body {
 	}
 
 	@media (prefers-reduced-motion: reduce) {
-		.product-card,
-		.product-card.--entering {
+		&.product-card,
+		&.product-card.--entering {
 			transition: opacity 0.15s linear;
 			transform: none !important;
 		}
@@ -2454,8 +2452,8 @@ body {
 			background: rgb(32, 33, 28, 0.75);
 			z-index: 2;
 			transition:
-				opacity .55s ease,
-				visibility .55s ease;
+				opacity 0.4s ease,
+				visibility 0.4s ease;
 		}
 
 		&:hover {
@@ -2542,7 +2540,7 @@ body {
 		padding: 0.5313rem 1.25rem;
 		text-align: center;
 		border-radius: 1.5625rem;
-		transition: all .55s cubic-bezier(0.22, 0.61, 0.36, 1);
+		transition: all 0.55s cubic-bezier(0.22, 0.61, 0.36, 1);
 		&:hover {
 			background: #2c73a1;
 			color: #fff;
@@ -2559,10 +2557,11 @@ body {
 		border-radius: 1.5625rem;
 		position: relative;
 		padding: 0.7188rem 4.0625rem;
+		overflow: hidden;
 		@media (min-width: 47.9988rem) {
 			padding: 0.5313rem 4.0625rem 0.7188rem 1.25rem;
 		}
-		transition: all .55s cubic-bezier(0.22, 0.61, 0.36, 1);
+		transition: all 0.55s cubic-bezier(0.22, 0.61, 0.36, 1);
 		&:hover {
 			background: #2c73a1;
 			color: #fff;
@@ -2585,10 +2584,28 @@ body {
 		justify-content: center;
 		font-size: 1.125rem;
 		position: absolute;
-
 		top: 50%;
 		right: 0;
 		transform: translate(0, -50%);
+	}
+}
+.cart-message {
+	position: absolute;
+	inset: -1px;                                
+	z-index: 5;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	color: #fff;
+	background: #3498db;
+	border-radius: calc(1.5625rem + 1px);       
+	transform: translateX(calc(100% + 2px));
+	transition: transform 0.4s cubic-bezier(0.22, 0.61, 0.36, 1);
+	will-change: transform;
+	backface-visibility: hidden;
+
+	&._active {
+		transform: translateX(0);
 	}
 }
 
@@ -2774,7 +2791,7 @@ body {
 	border-radius: 1.5625rem;
 	box-shadow: rgba(0, 0, 0, 0.12) 0 0.9375rem 2.625rem -0.3125rem;
 	padding-right: 2.8125rem;
-	transition: all .55s cubic-bezier(0.22, 0.61, 0.36, 1);
+	transition: all 0.55s cubic-bezier(0.22, 0.61, 0.36, 1);
 	&:hover {
 		background: #2c73a1;
 	}

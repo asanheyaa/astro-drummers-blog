@@ -86,6 +86,9 @@ let splitCurrentPrice =  price ? String(price).split(".") : []
             <span class="card__icon">
               <i class="fa fa-shopping-cart" aria-hidden="true" />
             </span>
+            <span class="cart-message" data-cart-message>
+              {t("products", "translations.addedLabel")}
+            </span>
           </button>
         </footer>
       )

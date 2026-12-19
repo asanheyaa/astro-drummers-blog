@@ -35,9 +35,12 @@
 		"detailsButton": "Details",
 		"noResults": "Keine Produkte gefunden",
 		"allCategories": "Alle produkte",
-		"heroTitle": "Meine Blogposts sind dir nicht genug und du willst mehr lernen? Wirf einen Blick in meinen Shop!",
+		"heroTitle": "Meine Blogposts sind dir nicht genug und du willst mehr lernen? </br> Wirf einen Blick in meinen Shop!",
 		"buyButton": "In den Warenkorb",
 		"relatedProductsTitle": "Das könnte Ihnen auch gefallen:",
+		"filterTitle":"Kategorien",
+		"searchTitle":"Suchen",
+		"addedLabel":"Gelegt",
 		"cart":{
 			"title":"Warenkorb",
 			"total":"Gesamtsumme:",

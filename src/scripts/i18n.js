@@ -18,10 +18,6 @@ import productsDe from '../products/de.json';
 import productsEn from '../products/en.json';
 import cartDe from '../translations/cart/de.json';
 import cartEn from '../translations/cart/en.json';
-import findYourWayDe from '../translations/find-your-way-through-the-music/de.json';
-import findYourWayEn from '../translations/find-your-way-through-the-music/en.json';
-import rudimentsDe from '../translations/rudiments-the-complete-collection/de.json';
-import rudimentsEn from '../translations/rudiments-the-complete-collection/en.json';
 import tagDe from '../translations/main-sections/tags/de.json';
 import tagEn from '../translations/main-sections/tags/en.json';
 
@@ -43,8 +39,6 @@ const translations = {
     categories: categoriesDe,
     products: productsDe,
     cart:cartDe,
-    findYourWay:findYourWayDe,
-    rudiments: rudimentsDe,
     cookies: cookiesDe,
     tag: tagDe,
   },
@@ -58,8 +52,6 @@ const translations = {
     categories: categoriesEn,
     products: productsEn,
     cart:cartEn,
-    findYourWay:findYourWayEn,
-    rudiments: rudimentsEn,
     cookies:cookiesEn,
     tag: tagEn,
   },

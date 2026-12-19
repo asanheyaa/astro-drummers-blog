@@ -27,7 +27,7 @@
   "blog": {
     "hero": {
       "title": "'The best way I can help you is by sharing my knowledge and experiences with you. For me, that’s what this blog is about.'",
-      "filterTitle": "Filter Content",
+      "filterTitle": "Categories",
       "searchTitle": "Search",
       "searchPlaceholder": "Find anything you want to know by the keyword search"
     },

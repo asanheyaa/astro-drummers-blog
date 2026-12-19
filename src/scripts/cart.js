@@ -54,7 +54,7 @@ function buildRow(item) {
 		imgWrapper=img.parentElement;
 	img.src=product.image;
 	img.alt=product.title;
-	imgWrapper.href = product.url;
+	imgWrapper.href=product.url;
 
 	const link=row.querySelector('[data-cart-link]');
 	link.href=product.url;
@@ -125,6 +125,8 @@ function getQuantity(productId) {
 
 export function addToCart(productId,quantity=1) {
 	if(!products[productId]) return;
+
+
 	update((items) => {
 		const found=items.find((i) => i.productId===productId);
 		if(found) {
@@ -179,6 +181,16 @@ export function initCart() {
 		// "add to cart" button (product card, product page)
 		const addButton=e.target.closest('[data-add-to-cart]');
 		if(addButton) {
+			const message=addButton.querySelector('[data-cart-message]');
+			if(message) {
+				addButton.disabled=true
+				message.classList.add('_active')
+				setTimeout(() => {
+					message.classList.remove('_active')
+					addButton.disabled=false
+				},1500);
+			}
+
 			addToCart(addButton.dataset.addToCart);
 			return;
 		}

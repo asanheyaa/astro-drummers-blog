@@ -35,9 +35,12 @@
 		"detailsButton":"Details",
 		"noResults": "Nothing found",
 		"allCategories":"All products",
-		"heroTitle":"My blog posts aren’t enough for you and you want to learn more? Take a look at my store!",
+		"heroTitle":"My blog posts aren’t enough for you and you want to learn more? </br> Take a look at my store!",
 		"buyButton":"Add to cart",
 		"relatedProductsTitle":"You May Also Like:",
+		"filterTitle":"Categories",
+		"searchTitle":"Search",
+		"addedLabel":"Added",
 		"cart":{
 			"title":"Cart",
 			"total":"Total:",

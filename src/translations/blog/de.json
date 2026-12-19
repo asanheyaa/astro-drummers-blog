@@ -28,7 +28,7 @@
 	"blog":{
 		"hero":{
 			"title": "Ich kann dir am besten helfen, indem ich mein Wissen und meine Erfahrungen mit dir teile. Darum geht es mir in diesem Blog.",
-      "filterTitle":"SORTIEREN",
+      "filterTitle":"Kategorien",
       "searchTitle":"Suchen",
       "searchPlaceholder":"Finde alles, was du wissen möchtest mit der Suche."
 		},
