@@ -188,3 +188,15 @@ export function getCurrencySymbol(code) {
 	const upper = String(code).trim().toUpperCase();
 	return CURRENCY_SYMBOLS[upper] ?? upper;
 }
+
+
+export const normalizePath = (path) =>
+  path.length > 1 ? path.replace(/\/+$/, "") : path;
+
+export function isActiveLink(currentPath, href, { exact = false } = {}) {
+  const current = normalizePath(currentPath);
+  const target = normalizePath(href);
+
+  if (exact) return current === target;
+  return current === target || current.startsWith(target + "/");
+}

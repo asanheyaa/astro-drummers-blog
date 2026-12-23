@@ -20,7 +20,7 @@
 		align-items: flex-start;
 		gap: 21px;
 		@media (min-width: 991.98px) {
-			@include adaptiveValue(gap, 100, 50);
+			@include adaptiveValue(gap, 71, 50);
 		}
 		@media (max-width: 767.98px) {
 			flex-direction: column;
@@ -28,7 +28,7 @@
 	}
 
 	&__image {
-		flex: 0 0 32.16%;
+		flex: 0 0 35.16%;
 		aspect-ratio: 3/4;
 		border-radius: 20px;
 		overflow: hidden;

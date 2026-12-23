@@ -90,6 +90,13 @@ export function initPopUpFunctions() {
 
 						currentAnimation.onfinish=() => commitPath(dEnd);
 						isOpen=true;
+						const isSearchPopup = popUp.dataset.popUp === 'search'
+						if (isSearchPopup){
+							const serchBar = popUp.querySelector('.search__input')
+							setTimeout(() => {
+								serchBar.focus();
+							}, 500);
+						}
 					}
 
 				});
